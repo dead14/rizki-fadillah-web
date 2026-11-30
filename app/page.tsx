@@ -3,6 +3,8 @@
 import Image from "next/image";
 import {
   BriefcaseBusiness,
+  Check,
+  Copy,
   Download,
   Link2,
   Mail,
@@ -11,7 +13,6 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CopyButton } from "@/components/arc/copy-button/copy-button";
 
 const roles = [
   "Pipeline Integrity Engineer",
@@ -88,7 +89,7 @@ const experiences = [
     role: "Assistant Pipeline Engineer",
     company: "PT Pertamina Hulu Mahakam",
     location: "Balikpapan, East Kalimantan",
-    domain: "Pipeline integrity",
+    domain: "PIPELINE INTEGRITY",
     bullets: [
       "Manage end-to-end onshore and offshore/subsea ILI activities using MFL, UT, and Caliper tools—from pre-job meetings and vendor coordination to alignment preparation and RUNCOMP analysis.",
       "Prepare Fitness-for-Service reports per ASME B31G and API 579, covering corrosion rate, remaining life, safe working pressure, and repair or monitoring recommendations.",
@@ -101,7 +102,7 @@ const experiences = [
     role: "Data Scientist",
     company: "Freelance · Self-Employed",
     location: "Samarinda, East Kalimantan",
-    domain: "Data and AI",
+    domain: "DATA & AI",
     bullets: [
       "Developed applied machine-learning and deep-learning work for predictive maintenance, anomaly detection, and technical decision support.",
       "Built Python and SQL analytics workflows, dashboards, and data pipelines with Power BI and Tableau outputs.",
@@ -113,7 +114,7 @@ const experiences = [
     role: "NDT Technician",
     company: "PT Radiant Utama Interinsco Tbk",
     location: "Balikpapan, East Kalimantan",
-    domain: "Inspection and QA/QC",
+    domain: "INSPECTION & QA/QC",
     bullets: [
       "Led UT checks and lamination testing for 52-inch pipe fabrication and produced detailed material-integrity reports.",
       "Performed MT and PT inspection on fabricated components and assisted RT film shooting and darkroom operations.",
@@ -126,7 +127,7 @@ const experiences = [
     role: "Product Designer / Brand Lead",
     company: "CV. Bungas Citra Borneo",
     location: "East Kalimantan, Indonesia",
-    domain: "Product and brand",
+    domain: "PRODUCT & BRAND",
     bullets: [
       "Built the Halonala online cosmetics brand from initial concept and campaign through launch and ongoing operation.",
       "Developed Beautyland from zero to launch through product research, brand development, and campaign design.",
@@ -137,7 +138,7 @@ const experiences = [
     role: "Software Engineer",
     company: "Bristol Sport",
     location: "Bristol, United Kingdom",
-    domain: "Software engineering",
+    domain: "SOFTWARE ENGINEERING",
     bullets: [
       "Worked in a software-engineering role supporting digital product and application delivery.",
       "Combined programming practice with an expanding product-design and data background.",
@@ -148,7 +149,7 @@ const experiences = [
     role: "Product Designer",
     company: "Promedika Mitra Utama",
     location: "Samarinda, East Kalimantan",
-    domain: "Product design",
+    domain: "PRODUCT DESIGN",
     bullets: [
       "Led product-design work alongside digital marketing and data-analysis responsibilities.",
       "Delivered branding, product development, and e-commerce campaign work.",
@@ -159,7 +160,7 @@ const experiences = [
     role: "Designer",
     company: "Nice To Meet You · Agency",
     location: "Remote",
-    domain: "Design",
+    domain: "DESIGN",
     bullets: ["Worked remotely on agency design delivery across client-facing creative work."],
   },
   {
@@ -167,7 +168,7 @@ const experiences = [
     role: "Product Designer",
     company: "Local Company",
     location: "Samarinda, East Kalimantan",
-    domain: "Product R&D",
+    domain: "PRODUCT R&D",
     bullets: [
       "Handled product design, product research and development, branding, and campaign work.",
     ],
@@ -177,7 +178,7 @@ const experiences = [
     role: "Freelance Programmer",
     company: "Independent",
     location: "Indonesia · Remote",
-    domain: "Software",
+    domain: "SOFTWARE",
     bullets: [
       "Provide web and application development alongside design, brand, analytics, and automation work.",
       "Work across Next.js, React, Django, Laravel, Three.js, Tailwind CSS, n8n, and data tooling.",
@@ -345,14 +346,11 @@ export default function Home() {
     return () => observer.disconnect();
   }, [navItems]);
 
-  useEffect(() => {
-    if (!selectedProject) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelectedProject(null);
-    };
-    document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
-  }, [selectedProject]);
+  const copyEmail = async () => {
+    await navigator.clipboard.writeText("rizkid39zyplack@gmail.com");
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1600);
+  };
 
   return (
     <>
@@ -382,7 +380,7 @@ export default function Home() {
             <a className="download-button" href="/rizki-fadillah-cv.pdf" download><span>Download CV</span><Download /></a>
             <div className="role-list">{roles.map((role, index) => <div key={role}><span>0{index + 1}</span>{role}</div>)}</div>
           </div>
-          <div className="sidebar-contact"><p>Get in.touch</p><div><a className="button primary" href="mailto:rizkid39zyplack@gmail.com?subject=Let's%20work%20together">Start a conversation</a><CopyButton value="rizkid39zyplack@gmail.com" label="Copy email" onCopied={() => { setCopied(true); window.setTimeout(() => setCopied(false), 1600); }} /></div></div>
+          <div className="sidebar-contact"><p>Get in.touch</p><div><a className="button primary" href="mailto:rizkid39zyplack@gmail.com?subject=Let's%20work%20together">Start a conversation</a><button className="button secondary" onClick={copyEmail}>{copied ? <Check /> : <Copy />}<span>{copied ? "Copied" : "Copy email"}</span></button></div></div>
         </aside>
 
         <main className="main-panel" ref={mainRef}>
@@ -392,17 +390,17 @@ export default function Home() {
             <p className="code-comment">&lt;!-- Hero section --&gt;</p>
             <p className="eyebrow"><i /> Engineering × Intelligence × Design</p>
             <h2>Building as a<br /><span className="typed-role"><span>{typedRole}</span><i aria-hidden="true" /></span></h2>
-            <p className="hero-intro">I connect field engineering, machine learning, software, and product thinking, turning inspection data and complex operations into safer, faster, easier-to-use systems.</p>
+            <p className="hero-intro">I connect field engineering, machine learning, software, and product thinking—turning inspection data and complex operations into safer, faster, easier-to-use systems.</p>
             <div className="metrics"><div><strong>03</strong><span>core disciplines</span></div><div><strong>09</strong><span>verified roles</span></div><div><strong>2017</strong><span>building since</span></div></div>
 
             <div className="section-label">Selected work</div>
             <div className="project-grid">
               {projects.map((project) => (
-                <button type="button" className="project-card" key={project.id} onClick={() => setSelectedProject(project)} aria-label={`Open details for ${project.title}`}>
+                <article className="project-card" key={project.id} onClick={() => setSelectedProject(project)} tabIndex={0} onKeyDown={(event) => { if (event.key === "Enter") setSelectedProject(project); }}>
                   <div className="project-heading"><span>{project.domain}</span><h3>{project.title}</h3></div>
                   <div className="project-art"><ProjectArt type={project.art} /><span>{project.metric}</span></div>
                   <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                </button>
+                </article>
               ))}
             </div>
           </section>
@@ -412,12 +410,12 @@ export default function Home() {
           <section className="about section" id="about">
             <p className="code-comment">&lt;!-- About me --&gt;</p>
             <div className="section-heading"><h2>One career.<br /><span>Three lenses.</span></h2><small>ABOUT</small></div>
-            <div className="about-grid"><p>I began with programming and product design, moved deeper into data science, and built a field foundation through NDT before specializing in pipeline integrity. The result is a practice that understands both the <mark>physical asset</mark> and the <mark>digital system</mark> around it.</p><p>I enjoy translating standards, inspection evidence, and operational constraints into tools people can trust, from ILI and FFS workflows to predictive models and clear interfaces.</p><div className="principle"><span>Operating principle</span><strong>Engineering rigor.<br />Machine intelligence.<br />Human clarity.</strong></div></div>
+            <div className="about-grid"><p>I began with programming and product design, moved deeper into data science, and built a field foundation through NDT before specializing in pipeline integrity. The result is a practice that understands both the <mark>physical asset</mark> and the <mark>digital system</mark> around it.</p><p>I enjoy translating standards, inspection evidence, and operational constraints into tools people can trust—from ILI and FFS workflows to predictive models and clear interfaces.</p><div className="principle"><span>OPERATING PRINCIPLE</span><strong>Engineering rigor.<br />Machine intelligence.<br />Human clarity.</strong></div></div>
           </section>
 
           <section className="experience section" id="experience">
             <div className="section-label">Complete career timeline</div>
-            <div className="section-heading"><h2>Work that shaped<br /><span>the whole system.</span></h2><small>{experiences.length} roles</small></div>
+            <div className="section-heading"><h2>Work that shaped<br /><span>the whole system.</span></h2><small>{experiences.length} ROLES</small></div>
             <div className="timeline">
               {experiences.map((item) => (
                 <article key={`${item.role}-${item.company}`}>

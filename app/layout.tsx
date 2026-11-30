@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
-import { DM_Mono, Geist, Inter } from "next/font/google";
+import { DM_Mono, Manrope } from "next/font/google";
 import "./globals.css";
-import "../components/arc/foundation.css";
 
-const geist = Geist({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-geist",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-sans",
   display: "swap",
 });
 
@@ -35,8 +28,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="dark" data-accent="green" data-arc-density="comfortable">
-      <body className={`${geist.variable} ${inter.variable} ${dmMono.variable}`}>{children}</body>
+    <html lang="en">
+      <body className={`${manrope.variable} ${dmMono.variable}`}>{children}</body>
     </html>
   );
 }
